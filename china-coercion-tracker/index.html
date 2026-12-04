@@ -512,6 +512,10 @@ const RQs=[
      {v:'turbine',  l:'Gas turbine or jet engines, or the casting and tooling equipment used to make their blades and discs'},
      {v:'press',    l:'Cubic presses or their key parts (the equipment used to manufacture synthetic diamond)'},
      {v:'mpcvd',    l:'Microwave plasma chemical vapour deposition (MPCVD) equipment above 10 kilowatts'},
+     {v:'legged',   l:'Legged robots meeting any one of: 80 kg or more with battery (65 kg without), operation at 55°C or above or -30°C or below, radio or satellite communication, 20 km/h or faster, 15 km or more range, 60 cm or longer jump, or 30 cm or higher climb'},
+     {v:'wheelleg', l:'Wheel-legged robots meeting any one of: the same weight, temperature and communication criteria, or 25 km/h or faster, 25 km or more range, 100 cm or longer jump, or 80 cm or higher climb'},
+     {v:'robjoint', l:'Integrated robot joints designed for those robots, with maximum torque above 200 N·m and torque density above 100 N·m/kg together'},
+     {v:'robsoft',  l:'Software or technology specially designed for legged robots of any type, including motion and operation control'},
      {v:'biolab',   l:'Chemical production plant, biological material processing equipment, or toxic gas monitoring systems'},
      {v:'windtun',  l:'Supersonic or hypersonic wind tunnels'},
      {v:'dredge',   l:'Dredgers at or above the size limits: trailing suction hopper at 1,500 m³, cutter suction at 500 kW cutter power or 2,000 kW installed, bucket dredgers at 4 m³, sand suction vessels at 500 m³ or 1,000 kW, self-discharging hopper barges at 1,000 m³; or dredging to 15 m or deeper (hopper, cutter and bucket classes); or fitted for bow-blowing'},
@@ -757,6 +761,21 @@ function consultStatus(key){
       : `closed for comment on ${d}; check whether the final text has been issued and how it differs from the draft`};
 }
 
+// Measures announced but not yet in force, handled the same way so a card does
+// not claim a control bites before its commencement date.
+const COMMENCEMENTS={
+  ann63:{on:'2026-12-29'},
+};
+function commenceStatus(key){
+  const m=COMMENCEMENTS[key], on=new Date(m.on+'T00:00:00');
+  const pending=new Date()<on;
+  const d=on.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  return {pending, date:d,
+    phrase: pending
+      ? `announced but <strong>not yet in force</strong>: it takes effect on ${d}`
+      : `in force since ${d}`};
+}
+
 // ── DOMAIN LABELS ──
 // These must match the branch names in the Legal Architecture Map.
 // Last reconciled with china_coercion_mindmap.html on 26 August 2026.
@@ -892,6 +911,17 @@ function calcRisk(){
       why.push('Cubic presses are controlled under code 2B901 at a bore of 500 mm or more or a design pressure of 5 GPa or more, and their key components, meaning hinge beams, anvils and high-pressure control systems, under 2A901. This is the equipment layer of China\'s synthetic diamond dominance');
     if(has(equip,'mpcvd'))
       why.push('Microwave plasma chemical vapour deposition equipment above 10 kW at 915 or 2450 MHz is controlled under code 2B005');
+    if(has(equip,'legged','wheelleg','robjoint','robsoft')){
+      const m=commenceStatus('ann63');
+      why.push(`Legged robots and their parts, software and technology are controlled under new codes 2B905, 2D905 and 2E905, added by Announcement No. 63 of 2026 (Ministry of Commerce and General Administration of Customs, 30 November 2026, approved by the State Council). It is ${m.phrase}, and the dual-use control list is being updated alongside it`);
+      if(has(equip,'legged','wheelleg'))
+        why.push('The robot thresholds are <strong>alternatives, not cumulative</strong>: meeting any single one brings the machine into control. For legged robots that is 80 kg or more with battery (65 kg without), operation at 55°C or above or -30°C or below, radio or satellite communication, 20 km/h, 15 km range, a 60 cm jump, or a 30 cm climb. For wheel-legged machines the movement figures rise to 25 km/h, 25 km, 100 cm and 80 cm. A machine that can be assembled or separated into a controlled item is itself caught, though single-leg and dual-leg robots that cannot be assembled into one are not');
+      if(has(equip,'robjoint'))
+        why.push('Integrated joints are caught only where <strong>both</strong> conditions hold together: maximum torque above 200 N·m and torque density above 100 N·m/kg. They must also be specially designed for a controlled robot');
+      if(has(equip,'robsoft'))
+        why.push('Software (2D905) and technology (2E905) are caught where specially designed for legged robots of any type, which is a wider test than the hardware thresholds. One carve-out: motion and operation control technology used for <strong>basic research</strong> is excluded from 2E905.f');
+      why.push('This is a licence, not a registration. Note also the customs declaration duty it carries: controlled items must be declared as dual-use items with their control code, and items that fall outside but sit close to the parameters must be declared as not controlled, with the relevant figures. Customs may hold goods while it queries an incomplete or doubtful declaration');
+    }
     if(has(equip,'biolab'))
       why.push('Chemical production equipment (2B350), toxic gas monitoring systems (2B351) and biological material processing equipment (2B352) are listed. 2B350 turns on materials of construction and expressly excludes ordinary 304 and 316 stainless steel, carries upper size bounds and a civil-use exclusion, so a standard stainless reactor is generally outside it. Associated technology follows the equipment rather than being pooled: 2E301 covers the biological processing equipment, 2E302 covers the chemical plant and gas monitors');
     if(has(equip,'windtun'))
