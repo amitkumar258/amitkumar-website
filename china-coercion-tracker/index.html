@@ -898,7 +898,7 @@ function calcRisk(){
     if(has(equip,'uav_hw'))
       why.push('Drones and unmanned airships are controlled under code 9A012.a on <strong>endurance alone</strong>: controllable flight beyond the operator\'s natural visual range, with maximum endurance of one hour or more, or of 30 minutes or more combined with the ability to take off and fly stably in gusts of 46.3 km/h. There is no range condition and no payload condition in this limb. It is far wider than the 300 km and 20-litre tests and catches most commercial survey, inspection and delivery aircraft');
     if(has(equip,'uav_long'))
-      why.push('Drones at 300 km range or above, or with autonomous or beyond-line-of-sight flight combined with aerosol dispersal capacity above 20 litres, are controlled under code 9A501. Aircraft designed for recreation or competition are excluded from this limb');
+      why.push('Drones at 300 km range or above, or with autonomous or beyond-line-of-sight flight combined with aerosol dispersal capacity above 20 litres, were controlled under code 9A501. <strong>Note that 9A501 was deleted when the control list was updated on 18 November 2026</strong>, and the drone entries were restructured by Announcement No. 49 of 2026, which added codes 9A112, 9A901 and the technology entries 9E901 to 9E904 covering flight control, autonomous navigation, sensing and avoidance, polar aircraft design, and teleoperation of land platforms. The thresholds above should be re-checked against the current list before you rely on them');
     if(has(equip,'uav_parts'))
       why.push('Drone subsystems are controlled independently of the aircraft under code 9A012: engines above 16 kW maximum continuous power or designed for flight above 15,420 m; infrared imagers at 780 to 30,000 nm with instantaneous field of view under 2.5 mrad; and synthetic aperture radar working beyond 5 km at stripmap resolution finer than 0.3 m or spotlight resolution finer than 0.1 m. <strong>Two payload tests are conjunctive and easy to over-read.</strong> Target designation lasers must be temperature-control-free, above 80 mJ, better than 15% stability and under 0.3 mrad beam divergence, all together, and stable above 55°C ambient. Inertial units must have heading accuracy under 2°, attitude accuracy under 0.5° and resolution under 0.1°, all together, with items already controlled under 7A or 7B carved out. Conversion kits are caught only where they convert to a 9A012.a.1 aircraft. Radio equipment is caught beyond 50 km range or above 10 aircraft controlled per station. The recreational model exclusion attaches to the aircraft, the 9A012.b.1 engine limb and conversion kits, and does not reach payloads or communications equipment');
     if(has(equip,'uav_spray'))
@@ -951,7 +951,7 @@ function calcRisk(){
 
     // Unsure propagates into the rule rather than dead-ending in an advisory.
     if(anyNexus&&(unsureIn(mat)||unsureIn(equip)||unsureIn(bio)))
-      why.push('You have not audited your inputs against the control list. China\'s controls attach at item level across 173 codes spanning materials, equipment, software and technology, so exposure here can be neither confirmed nor ruled out without that audit. Treat this as unresolved rather than as absence of risk');
+      why.push('You have not audited your inputs against the control list. China\'s controls attach at item level across 205 codes spanning materials, equipment, software and technology, so exposure here can be neither confirmed nor ruled out without that audit. Treat this as unresolved rather than as absence of risk');
 
     if(why.length>0&&anyNexus){
       if(has(rel,'export_goods'))
@@ -1422,7 +1422,7 @@ function renderResults(){
         :unsureAreas.slice(0,-1).join(', ')+' and '+unsureAreas[unsureAreas.length-1];
       html+=`<div class="advisory-card fade-in">
         <h4>◑ Unresolved: ${unsureAreas.length} area${unsureAreas.length>1?'s':''} not yet audited</h4>
-        <p>You answered &ldquo;Not sure&rdquo; on ${list}. This is not the same as being unexposed. China's controls attach at item level across 173 dual-use codes covering materials, equipment, software and technology, plus 132 entries in the Technology Export Catalogue. Any assessment above should be read as a floor rather than a complete picture, and the audit is the next step.</p>
+        <p>You answered &ldquo;Not sure&rdquo; on ${list}. This is not the same as being unexposed. China's controls attach at item level across 205 dual-use codes covering materials, equipment, software and technology, plus 132 entries in the Technology Export Catalogue. Any assessment above should be read as a floor rather than a complete picture, and the audit is the next step.</p>
       </div>`;
     }
     if(safeHarbour){
