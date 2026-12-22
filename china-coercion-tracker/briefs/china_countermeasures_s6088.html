@@ -24,66 +24,67 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--wine:#620d3c;--gold:#f1a222;--paper:#ffffff;--deep:#F7F5F2;--ink:#171413;--muted:#5b5552;--line:#e3ded8}
+:root{--navy:#0d1f3c;--red:#c8102e;--sky:#93c5fd;--paper:#ffffff;--deep:#f0f2f5;--ink:#1a202c;--muted:#4a5568;--line:#e2e8f0}
 *{box-sizing:border-box;border-radius:0;box-shadow:none}
 html,body{margin:0;padding:0;background:var(--deep);color:var(--ink);font-family:Inter,system-ui,sans-serif}
 body{display:flex;flex-direction:column;min-height:100vh}
-header{background:var(--wine);color:#fff;padding:9px 18px 8px}
-.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
-header h1{margin:0;font-size:19px;font-weight:500;letter-spacing:0}
-header p{margin:3px 0 0;font-size:12.5px;color:#f3e6ec}
-.timing{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.tchip{font-size:11.5px;background:#fff;color:var(--wine);padding:3px 8px;border-left:4px solid var(--gold)}
-main{flex:1;padding:8px 12px 4px}
-.grid{display:grid;grid-template-columns:2.05fr 1.95fr 1fr 1fr 1.15fr;gap:8px}
-.col.wide .items{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-content:start}
+header{background:var(--navy);color:#fff;padding:16px 24px 14px;text-align:center}
+header h1{margin:0 auto;font-size:23px;font-weight:500;letter-spacing:0;line-height:1.25;max-width:1100px}
+header p{margin:6px auto 0;font-size:13px;line-height:1.5;color:#cbd5e1;max-width:980px}
+.timing{display:flex;flex-wrap:wrap;justify-content:center;margin:11px auto 0;font-size:12.5px;color:#e2e8f0}
+.timing span{padding:0 16px;border-left:1px solid rgba(255,255,255,.25)}
+.timing span:first-child{border-left:0}
+.timing b{font-weight:500;color:var(--sky)}
+main{flex:1;padding:16px 22px 10px;max-width:1720px;width:100%;margin:0 auto}
+.grid{display:grid;grid-template-columns:1.9fr 1.75fr 1.08fr 1.08fr 1.15fr;gap:12px}
+.col.wide .items{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
 .col.wide .box{margin:0}
 .col{background:var(--paper);border:1px solid var(--line)}
-.colhd{color:#fff;padding:7px 9px}
-.colhd h2{margin:0;font-size:14px;font-weight:400}
-.colhd p{margin:2px 0 0;font-size:11.5px;line-height:1.35;opacity:.95}
-.items{padding:6px}
-.box{display:block;width:100%;text-align:left;border:0;border-left:4px solid;padding:5px 7px;margin:0 0 5px;font-family:inherit;cursor:pointer;color:inherit}
+.colhd{color:#fff;padding:9px 11px}
+.colhd h2{margin:0;font-size:14.5px;font-weight:400}
+.colhd p{margin:3px 0 0;font-size:11.5px;line-height:1.4;opacity:.95}
+.items{padding:9px}
+.box{display:block;width:100%;text-align:left;border:0;border-left:4px solid;padding:7px 9px;margin:0 0 8px;font-family:inherit;cursor:pointer;color:inherit}
 .box:hover,.box:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.box .t{font-size:12.5px;font-weight:500;display:block;line-height:1.25}
-.box .d{font-size:11.5px;display:block;line-height:1.3;margin-top:2px}
-.box .b{font-size:11px;display:flex;justify-content:space-between;gap:6px;margin-top:3px;opacity:.9}
+.box .t{font-size:12.5px;font-weight:500;display:block;line-height:1.3}
+.box .d{font-size:11.5px;display:block;line-height:1.4;margin-top:3px}
+.box .b{font-size:11px;display:flex;justify-content:space-between;gap:6px;margin-top:5px;opacity:.9}
 .lvl{font-size:10.5px;padding:0 5px;border:1px solid currentColor;white-space:nowrap;align-self:flex-start;height:fit-content}
-.strip{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:8px;margin-top:8px}
-.mhd{background:var(--wine);color:#fff;padding:7px 10px;font-size:12px}
+.strip{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:12px;margin-top:12px}
+.mhd{background:var(--navy);color:#fff;padding:9px 12px;font-size:12px}
 .mhd b{font-weight:500;display:block;font-size:13px}
-.mbox{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--gold);padding:6px 10px;font-size:12px;text-align:left;font-family:inherit;cursor:pointer;color:var(--ink)}
+.mbox{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--red);padding:8px 12px;font-size:12px;text-align:left;font-family:inherit;cursor:pointer;color:var(--ink)}
 .mbox:hover,.mbox:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .mbox b{font-weight:500;display:block}
-footer{padding:5px 16px 6px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);background:var(--paper)}
-footer a{color:var(--wine)}
-.ov{position:fixed;inset:0;background:rgba(23,20,19,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+footer{padding:8px 22px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);background:var(--paper)}
+footer a{color:var(--navy)}
+.ov{position:fixed;inset:0;background:rgba(13,31,60,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
 .ov.on{display:flex}
-.modal{background:var(--paper);max-width:640px;width:100%;max-height:86vh;overflow:auto;border-top:6px solid var(--wine)}
+.modal{background:var(--paper);max-width:640px;width:100%;max-height:86vh;overflow:auto;border-top:6px solid var(--navy)}
 .mh{padding:14px 18px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .mh .cat{font-size:11.5px;color:var(--muted);margin:0 0 3px}
 .mh h3{margin:0;font-size:18px;font-weight:500;line-height:1.3}
 .x{border:1px solid var(--line);background:var(--paper);font-size:18px;line-height:1;padding:4px 9px;cursor:pointer;font-family:inherit;color:var(--ink)}
 .mb{padding:12px 18px 16px;font-size:14px;line-height:1.6}
 .mb dl{margin:0}
-.mb dt{font-size:11.5px;color:var(--wine);margin-top:10px}
+.mb dt{font-size:11.5px;color:var(--red);margin-top:10px}
 .mb dd{margin:2px 0 0}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .tag{font-size:11.5px;padding:2px 8px;background:var(--deep);border:1px solid var(--line)}
-.tag.gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.tag.gold{background:var(--navy);color:#fff;border-color:var(--navy)}
 @media (max-width:1100px){.grid{grid-template-columns:1fr 1fr}.col.wide{grid-column:1/-1}.strip{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.grid{grid-template-columns:1fr}.col.wide .items{grid-template-columns:1fr}.strip{grid-template-columns:1fr}header h1{font-size:17px}.modal{max-height:92vh}}
+@media (max-width:640px){header{padding:14px 16px 12px}.grid{grid-template-columns:1fr}.col.wide .items{grid-template-columns:1fr}.strip{grid-template-columns:1fr}header h1{font-size:18px}.timing{flex-direction:column;gap:4px}.timing span{border-left:0;padding:0}main{padding:12px}.modal{max-height:92vh}}
 </style>
 </head>
 <body>
 <header>
   <h1>How Could China Respond to the US Export Controls Modernization Act (S. 6088)?</h1>
-  <p>Countermeasures available in China's legal toolkit, grouped by target. Click or tap any box for the legal basis, status, precedent and logic. Ratings combine likelihood, impact and ease of use; options run high to low.</p>
+  <p>Countermeasures available in China's legal toolkit, grouped by target. Ratings combine likelihood, impact and ease of use; options run high to low.</p>
   <div class="timing">
-    <span class="tchip">29 Dec 2026: legged robot controls take effect</span>
-    <span class="tchip">10 Jan 2027: suspension of the October 2025 rare earth package ends</span>
-    <span class="tchip">MATCH: allies get 150 days (plus 90) to align</span>
-    <span class="tchip">Remote access licensing rules due in 60 days</span>
+    <span><b>29 Dec 2026</b> Legged robot controls take effect</span>
+    <span><b>10 Jan 2027</b> Suspension of the October 2025 rare earth package ends</span>
+    <span><b>150 (+90) days</b> Allies to align their tool controls</span>
+    <span><b>60 days</b> Remote access licensing rules due</span>
   </div>
 </header>
 <main>
@@ -91,8 +92,8 @@ footer a{color:var(--wine)}
   <div class="strip" id="strip"></div>
 </main>
 <footer>
-  <span>&copy; 2026 Amit Kumar, Takshashila Institution. All rights reserved. Analysis and design: Amit Kumar. Built on the <a href="https://amitkumar-ak.com/china-coercion-tracker/" target="_blank" rel="noopener">China Coercion Tracker</a>.</span>
-  <span>As of 22 December 2026. S. 6088 details are from the Senate-passed text (Congress.gov, 20 December 2026); the bill is not yet law. Precedents are illustrative, not predictions.</span>
+  <span>&copy; 2026 Amit Kumar, Takshashila Institution. All rights reserved. Built on the <a href="https://amitkumar-ak.com/china-coercion-tracker/" target="_blank" rel="noopener">China Coercion Tracker</a>.</span>
+  <span>As of 22 December 2026. Bill details from the Senate-passed text (Congress.gov, 20 Dec 2026); not yet law. Precedents are illustrative.</span>
 </footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
