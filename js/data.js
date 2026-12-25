@@ -2,6 +2,14 @@
 // Updated from user-provided document with 45 commentaries
 const commentariesData = [
     {
+        title: "Beyond retaliation: China's export curbs",
+        publication: "The Hindu",
+        date: "25/12/2026",
+        pubCategory: "national",
+        url: "https://www.thehindu.com/news/international/beyond-retaliation-chinas-export-curbs/article71854264.ece",
+        tags: ["china", "economy", "security"]
+    },
+    {
         title: "Beyond Alice Huang, the expanding footprint of Chinese espionage in America",
         publication: "Indian Express",
         date: "26/11/2026",
